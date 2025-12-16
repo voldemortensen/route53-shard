@@ -1,0 +1,23 @@
+[project]
+name = "route53-shard"
+version = "0.1.0"
+description = "Use AWS Route53 as a sharded database with automatic scaling across zones and accounts"
+readme = "README.md"
+authors = [
+    { name = "voldemortensen", email = "voldemortensen@users.noreply.github.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "boto3>=1.42.10",
+    "click>=8.3.1",
+    "mmh3>=5.2.0",
+    "pyyaml>=6.0.3",
+    "tabulate>=0.9.0",
+]
+
+[project.scripts]
+route53-shard = "route53_shard.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
